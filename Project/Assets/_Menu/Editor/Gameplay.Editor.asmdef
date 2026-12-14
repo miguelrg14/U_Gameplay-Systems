@@ -1,0 +1,19 @@
+{
+    "name": "Gameplay.Editor",
+    "rootNamespace": "Gameplay.Editor",
+    "references": [
+        "Gameplay.Shared",
+        "Gameplay.Menu"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
