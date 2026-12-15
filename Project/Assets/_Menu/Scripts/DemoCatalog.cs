@@ -49,8 +49,16 @@ namespace Gameplay.Menu
                 "Sebastian Lague, \"First Person Controller\" and \"Controller Challenge\"; Kasper Fauerby, \"Improved Collision detection and Response\" (2003)"),
 
             new DemoInfo("02", "Bézier Paths", "Splines · Path Following", Movement,
-                "Draw cubic Bézier paths in the editor, space points evenly along them and send followers down them.",
-                null, null, null, "Sebastian Lague, \"Path Creator\""),
+                "An editable 3D track of cubic Bézier segments: points spaced by arc length, a road laid on rotation-minimising frames, and carts at constant speed.",
+                "BZ_BezierPaths",
+                new[] { "Left drag: move an anchor or handle across  ·  Shift + drag: up and down",
+                        "Shift + click: add an anchor  ·  Ctrl + click: remove one",
+                        "Right drag: orbit  ·  Middle drag: pan  ·  Wheel: zoom",
+                        "Right panel: handle mode, spacing, road frames, carts" },
+                "Compare the green ticks (equal distance along the curve) with the red ones (equal steps of t): the red bunch " +
+                "up where handles are short, and the red cart, moving t at a constant rate, speeds up and slows down with " +
+                "them. Switch the road to Frenet: it twists over at every change of bend, and has no normal on straights.",
+                "Sebastian Lague, \"Path Creator\"; Wang, Jüttler, Zheng & Liu, \"Computation of Rotation Minimizing Frames\" (2008)"),
 
             new DemoInfo("03", "Rover", "Raycast Suspension · Vehicle Physics", Movement,
                 "A six-wheeled rover with raycast suspension crossing rough terrain.",
