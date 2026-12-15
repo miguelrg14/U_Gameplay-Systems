@@ -16,8 +16,10 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
-| 01 | Controlador de personaje | Lague, *First-person-controller* (`R14`), *controller-challenge* (`R08`) | Escalones, pendientes, plataformas móviles |
+| 01 ✅ | Controlador de personaje | Lague, *First-person-controller* (`R14`), *controller-challenge* (`R08`); Fauerby (2003) | Barridos de cápsula, altura real del escalón medida con un rayo, *snap* al suelo, plataformas que giran; todo con tests |
 | 02 | Caminos Bézier | Lague, *Path-Creator* (`R27`) | Espaciado uniforme medido en tests |
 | 03 | Rover | Lague, *Spirit-Rover* (`R38`) | Suspensión por raycast ajustable |
 | 04 | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK vs CCD, pasos procedurales |
 | 05 | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Intérprete propio con tests |
+
+- [01 · Controlador de personaje](01_CharacterController.md)

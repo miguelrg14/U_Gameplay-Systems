@@ -37,8 +37,16 @@ namespace Gameplay.Menu
         public static readonly DemoInfo[] Demos =
         {
             new DemoInfo("01", "Character Controller", "Kinematic Controller", Movement,
-                "A first-person controller written over physics queries: slopes, steps, jumping and moving platforms.",
-                null, null, null, "Sebastian Lague, \"First Person Controller\" and \"Controller Challenge\""),
+                "A kinematic capsule moved by sweeps, not forces: slope limit, step-up, ground snapping, a jump of set height and moving platforms, on an obstacle course.",
+                "CC_CharacterController",
+                new[] { "WASD: move (relative to the camera)  ·  Shift: sprint  ·  Space: jump",
+                        "Right drag: turn the camera  ·  Wheel: zoom",
+                        "F: autopilot tour on or off  ·  R: respawn",
+                        "Right panel: slope limit, step height, snapping, speed, jump" },
+                "Watch the trail: green on the ground, orange in the air, blue ticks where the motor stepped up. " +
+                "The 0.55 m stairs and the 55° ramp are red: above the 0.4 m step height and the 50° slope limit, they stay walls. " +
+                "Turn snapping off and walk down the stairs or over the crest: the trail turns orange, every step becomes a small fall.",
+                "Sebastian Lague, \"First Person Controller\" and \"Controller Challenge\"; Kasper Fauerby, \"Improved Collision detection and Response\" (2003)"),
 
             new DemoInfo("02", "Bézier Paths", "Splines · Path Following", Movement,
                 "Draw cubic Bézier paths in the editor, space points evenly along them and send followers down them.",
