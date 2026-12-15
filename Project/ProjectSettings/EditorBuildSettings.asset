@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/02_BezierPaths/Scenes/BZ_BezierPaths.unity
     guid: 89d0f3982d207694b9a329b4e2ded133
+  - enabled: 1
+    path: Assets/03_Rover/Scenes/RV_Rover.unity
+    guid: 9b8d24df143eb4c4aac671845070214d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

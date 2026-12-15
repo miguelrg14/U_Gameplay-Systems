@@ -61,8 +61,16 @@ namespace Gameplay.Menu
                 "Sebastian Lague, \"Path Creator\"; Wang, Jüttler, Zheng & Liu, \"Computation of Rotation Minimizing Frames\" (2008)"),
 
             new DemoInfo("03", "Rover", "Raycast Suspension · Vehicle Physics", Movement,
-                "A six-wheeled rover with raycast suspension crossing rough terrain.",
-                null, null, null, "Sebastian Lague, \"Spirit Rover\""),
+                "A six-wheeled rover held up by one ray-cast spring per wheel, with friction-circle tyres, crossing rough ground; a drop test measures the damping.",
+                "RV_Rover",
+                new[] { "WASD: drive  ·  Space: brake  ·  R: reset",
+                        "F: autopilot on or off  ·  T: drop test",
+                        "Right drag: orbit  ·  Wheel: zoom",
+                        "Right panel: stiffness, damping ratio, rest length, grip, friction, motor" },
+                "Run the drop test at a damping ratio of 0.1, 0.5 and 1: the chart goes from a long ring to a single dip that " +
+                "comes straight back to rest. On the rocks, watch the green load lines: the springs share the rover's weight " +
+                "unevenly, and a wheel in the air (red ray) carries nothing.",
+                "Sebastian Lague, \"Spirit Rover\"; Hans Pacejka, \"Tire and Vehicle Dynamics\" (friction circle)"),
 
             new DemoInfo("04", "Inverse Kinematics", "FABRIK · CCD", Animation,
                 "Arms and legs that reach for targets, and procedural walking that places the feet on the ground.",
