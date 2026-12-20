@@ -73,8 +73,16 @@ namespace Gameplay.Menu
                 "Sebastian Lague, \"Spirit Rover\"; Hans Pacejka, \"Tire and Vehicle Dynamics\" (friction circle)"),
 
             new DemoInfo("04", "Inverse Kinematics", "FABRIK · CCD", Animation,
-                "Arms and legs that reach for targets, and procedural walking that places the feet on the ground.",
-                null, null, null, "Sebastian Lague, \"Cloth and IK Test\"; Aristidou & Lasenby, \"FABRIK\" (2011)"),
+                "FABRIK and CCD chasing the same target side by side, with joint limits and measured iterations, and a four-legged walker that places its feet with a two-bone solver.",
+                "IK_InverseKinematics",
+                new[] { "Hold the left button: the target follows the mouse; let go and it goes back to its loop",
+                        "Right panel: bones, joint limit, tolerance, iterations, walker gait",
+                        "Wheel: zoom  ·  Middle drag: pan  ·  Shift + R: reset the view" },
+                "Without limits FABRIK lands within 1 mm in about 4 passes; CCD needs about 25 and curls from the tip. Set the joint " +
+                "limit to 40°: both now stop short of many targets, each on different ones, because clamping one joint at a time " +
+                "is not a full solver. Turn off \"Start from the last pose\" to see what each costs from scratch. " +
+                "Below, a foot only lifts once it trails too far, and only when the other pair is down.",
+                "Sebastian Lague, \"Cloth and IK Test\"; Aristidou & Lasenby, \"FABRIK\" (2011)"),
 
             new DemoInfo("05", "Programming Game", "Tokenizer · Interpreter", Mechanics,
                 "A tiny language interpreted at runtime that the player writes to control a robot.",

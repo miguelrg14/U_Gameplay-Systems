@@ -19,9 +19,10 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 01 ✅ | Controlador de personaje | Lague, *First-person-controller* (`R14`), *controller-challenge* (`R08`); Fauerby (2003) | Barridos de cápsula, altura real del escalón medida con un rayo, *snap* al suelo, plataformas que giran; todo con tests |
 | 02 ✅ | Caminos Bézier | Lague, *Path-Creator* (`R27`); Wang et al. (2008) | Longitud de arco por Gauss-Legendre + Newton, marcos de rotación mínima con el giro del lazo repartido, Frenet para comparar |
 | 03 ✅ | Rover | Lague, *Spirit-Rover* (`R38`) | Muelles por rayo con razón de amortiguamiento, círculo de fricción, prueba de caída medida contra la teoría |
-| 04 | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK vs CCD, pasos procedurales |
+| 04 ✅ | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK contra CCD medidos, límites de articulación, andador de cuatro patas con pasos procedurales |
 | 05 | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Intérprete propio con tests |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
 - [03 · Rover](03_Rover.md)
+- [04 · Cinemática inversa](04_InverseKinematics.md)
