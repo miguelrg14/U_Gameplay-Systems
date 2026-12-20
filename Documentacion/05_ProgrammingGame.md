@@ -80,7 +80,7 @@ Sensores (gratis): `wall()`, `wall_left()`, `wall_right()`, `gem()`, `exit()`, `
 - Mientras el editor tiene el teclado, los atajos (H, Esc…) se ignoran: `LabInput.Typing`. Esc o un clic fuera
   devuelven el teclado.
 - Las capturas del primer arranque tras compilar a veces se quedan colgadas antes de cargar la escena; el script
-  de verificación lo reintenta. No pasa al abrir el juego a mano.
+  de verificación lo reintenta.
 
 ## Ideas tomadas
 
