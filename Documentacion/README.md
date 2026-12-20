@@ -20,9 +20,10 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 02 ✅ | Caminos Bézier | Lague, *Path-Creator* (`R27`); Wang et al. (2008) | Longitud de arco por Gauss-Legendre + Newton, marcos de rotación mínima con el giro del lazo repartido, Frenet para comparar |
 | 03 ✅ | Rover | Lague, *Spirit-Rover* (`R38`) | Muelles por rayo con razón de amortiguamiento, círculo de fricción, prueba de caída medida contra la teoría |
 | 04 ✅ | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK contra CCD medidos, límites de articulación, andador de cuatro patas con pasos procedurales |
-| 05 | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Intérprete propio con tests |
+| 05 ✅ | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Lenguaje propio: tokenizador, parser, compilador a bytecode y máquina de pila por porciones; errores con línea |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
 - [03 · Rover](03_Rover.md)
 - [04 · Cinemática inversa](04_InverseKinematics.md)
+- [05 · Juego de programar](05_ProgrammingGame.md)

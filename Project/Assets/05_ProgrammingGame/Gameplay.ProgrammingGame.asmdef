@@ -1,0 +1,17 @@
+{
+    "name": "Gameplay.ProgrammingGame",
+    "rootNamespace": "Gameplay.ProgrammingGame",
+    "references": [
+        "Gameplay.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

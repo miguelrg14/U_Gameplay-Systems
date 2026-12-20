@@ -10,9 +10,12 @@ namespace Gameplay.Shared
     /// </summary>
     public static class LabInput
     {
-        public static bool KeyDown(Key key) => Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame;
+        /// <summary> True while a text field has the keyboard: shortcuts stay quiet so typing an H does not hide the help </summary>
+        public static bool Typing => GUIUtility.keyboardControl != 0;
 
-        public static bool KeyHeld(Key key) => Keyboard.current != null && Keyboard.current[key].isPressed;
+        public static bool KeyDown(Key key) => !Typing && Keyboard.current != null && Keyboard.current[key].wasPressedThisFrame;
+
+        public static bool KeyHeld(Key key) => !Typing && Keyboard.current != null && Keyboard.current[key].isPressed;
 
         public static bool Shift => KeyHeld(Key.LeftShift) || KeyHeld(Key.RightShift);
 

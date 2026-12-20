@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/04_InverseKinematics/Scenes/IK_InverseKinematics.unity
     guid: a75f01d19cae9bb42b8ae6d9fe88294f
+  - enabled: 1
+    path: Assets/05_ProgrammingGame/Scenes/PG_ProgrammingGame.unity
+    guid: 514188587460827409aa8ad7424abe3c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

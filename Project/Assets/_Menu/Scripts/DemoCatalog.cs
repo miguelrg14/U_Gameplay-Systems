@@ -85,8 +85,16 @@ namespace Gameplay.Menu
                 "Sebastian Lague, \"Cloth and IK Test\"; Aristidou & Lasenby, \"FABRIK\" (2011)"),
 
             new DemoInfo("05", "Programming Game", "Tokenizer · Interpreter", Mechanics,
-                "A tiny language interpreted at runtime that the player writes to control a robot.",
-                null, null, null, "Sebastian Lague, \"Coding Game\"; Robert Nystrom, \"Crafting Interpreters\""),
+                "A small language of my own (tokenizer, recursive-descent parser, compiler to bytecode and a stack machine that runs in slices) that the player writes to drive a robot through three levels.",
+                "PG_ProgrammingGame",
+                new[] { "Right panel: pick a level, edit the program, Run or Stop, speed",
+                        "Click outside the editor (or Esc) to give the keys back to the shortcuts",
+                        "Built-ins: forward() left() right() take() wall() wall_left() wall_right() gem() exit() gems_left() print(...)",
+                        "Language: x = 1   if / else if / else { }   while c { }   def f(a, b) { return a }   and or not   # comment" },
+                "Each level starts with a program that solves it; change it and see what breaks. A mistake names its line. " +
+                "An endless loop never freezes the game: the machine runs 20 000 instructions at most per frame and carries on " +
+                "the next one. Moving pauses it until the robot gets there.",
+                "Sebastian Lague, \"Coding Game\"; Robert Nystrom, \"Crafting Interpreters\""),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
