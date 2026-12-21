@@ -163,9 +163,9 @@ namespace Gameplay.ProgrammingGame
 
         void OnGUI()
         {
-            if (mono == null)
+            if (editor == null)
             {
-                mono = Font.CreateDynamicFontFromOSFont(new[] { "Consolas", "Cascadia Mono", "Courier New" }, 14);
+                mono = LabSkin.Monospace(14);
                 editor = new GUIStyle(GUI.skin.textArea) { font = mono, wordWrap = false, richText = false };
                 status = new GUIStyle(GUI.skin.label) { font = mono, wordWrap = true };
             }
