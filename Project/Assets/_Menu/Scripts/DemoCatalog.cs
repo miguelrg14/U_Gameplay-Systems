@@ -121,6 +121,13 @@ namespace Gameplay.Menu
                 "The orange path is what the player asks for; the blue one, where the moment that was found went next. The map shows which moment that is. " +
                 "Turn off fading and the arms snap at each jump; turn off holding feet and they skate. The motion is made by a program, not recorded: the search does not know the difference.",
                 "Simon Clavet, \"Motion Matching and The Road to Next-Gen Animation\" (GDC 2016); Daniel Holden, \"Learned Motion Matching\" (2020)"),
+            new DemoInfo("09", "Skills and Stars", "Nine Skies of Perks", Mechanics,
+                "The progress of a role-playing hero, whole: skills rise by being used, raising them raises the level, and each level gives a star to light in one of nine constellations. Nothing on the sheet is stored, so any star can be given back.",
+                "SK_Skills",
+                new[] { "Click on a star: light it  ·  Right click: give it back", "Click on a small sky, or left and right arrows: change skill", "1 to 4: how to deal with what is on the road (takes over from the computer)", "R: start again" },
+                "Leave it to a warrior, then to a mage, and see different skies fill. Switch the sheet to Unseen or Hurt: some stars only count then. " +
+                "Below, each number says where it comes from. Forging a hundred times in a row hardly teaches anything: what is new teaches most.",
+                "Ian Schreiber and Brenda Romero, \"Game Balance\"; Unreal's Gameplay Ability System"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

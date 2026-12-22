@@ -24,6 +24,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 06 | Netcode con rollback | Cannon, *GGPO*; Fiedler, *Deterministic Lockstep* | Dos máquinas y su red simulada en una pantalla, coma fija, tres estrategias comparadas, detección de desincronía por suma de comprobación |
 | 07 | Habilidades y efectos | Unreal *Gameplay Ability System* | Todo son datos, etiquetas con familia, atributos sin restos, ensayo de 280 combates para medir cada habilidad |
 | 08 | Motion matching | Clavet (GDC 2016); Bollo (GDC 2018); Holden (2020) | Movimiento generado por código, búsqueda exacta con cajas, inercia y pies sujetos medidos con y sin |
+| 09 | Habilidades y experiencia | Schreiber y Romero, *Game Balance* | Ficha sin nada guardado, bonificaciones según la situación, rutina que enseña cada vez menos, héroe en una línea de texto |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
@@ -33,3 +34,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [06 · Netcode con rollback](06_RollbackNetcode.md)
 - [07 · Habilidades y efectos](07_Abilities.md)
 - [08 · Motion matching](08_MotionMatching.md)
+- [09 · Habilidades y estrellas](09_Skills.md)

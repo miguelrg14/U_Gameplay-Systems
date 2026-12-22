@@ -1,0 +1,17 @@
+{
+    "name": "Gameplay.Skills",
+    "rootNamespace": "Gameplay.Skills",
+    "references": [
+        "Gameplay.Shared",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
