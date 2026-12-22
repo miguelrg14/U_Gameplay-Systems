@@ -107,6 +107,13 @@ namespace Gameplay.Menu
                 "every tick waits for the network. Guess: they run smoothly and end with different scores. Rollback: smooth and equal; " +
                 "the red bars are the ticks played again, and the red rings the places that were guessed wrong. Slow time down to see it happen.",
                 "Tony Cannon, \"GGPO\" (2006); Glenn Fiedler, \"Deterministic Lockstep\" (Gaffer On Games)"),
+            new DemoInfo("07", "Abilities and Effects", "Tags · Attributes · Stacking", Mechanics,
+                "The system under spells and status effects in action and role-playing games. Abilities, effects and reactions are data; tags with families decide what blocks what. Water puts out fire, frost freezes the wet and lightning hits them twice as hard, without any of them knowing about the others.",
+                "AB_Abilities",
+                new[] { "WASD: move (takes over from the computer)  ·  Mouse: aim", "Click or 1: fire bolt  ·  2: downpour  ·  3: frost nova  ·  4: lightning  ·  5: war cry  ·  Space: dash", "P: pause  ·  R: start again" },
+                "Rain on a crowd, then use frost or lightning: soaked enemies freeze solid or are stunned. Get hexed and only the dash and the war cry work. " +
+                "Watch the attributes change and come back exactly. Rehearse plays 280 fights unseen to say what each ability is worth.",
+                "Unreal's Gameplay Ability System; Dan Tan's community GAS documentation"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

@@ -22,6 +22,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 04 | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK contra CCD medidos, límites de articulación, andador de cuatro patas con pasos procedurales |
 | 05 | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Lenguaje propio: tokenizador, parser, compilador a bytecode y máquina de pila por porciones; errores con línea |
 | 06 | Netcode con rollback | Cannon, *GGPO*; Fiedler, *Deterministic Lockstep* | Dos máquinas y su red simulada en una pantalla, coma fija, tres estrategias comparadas, detección de desincronía por suma de comprobación |
+| 07 | Habilidades y efectos | Unreal *Gameplay Ability System* | Todo son datos, etiquetas con familia, atributos sin restos, ensayo de 280 combates para medir cada habilidad |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
@@ -29,3 +30,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [04 · Cinemática inversa](04_InverseKinematics.md)
 - [05 · Juego de programar](05_ProgrammingGame.md)
 - [06 · Netcode con rollback](06_RollbackNetcode.md)
+- [07 · Habilidades y efectos](07_Abilities.md)
