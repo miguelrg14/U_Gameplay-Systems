@@ -49,11 +49,15 @@ namespace Gameplay.Shared
             return Block(parent, name, center, new Vector3(width, thickness, length), rotation, color);
         }
 
+        // CreatePrimitive adds these by itself. Unless some code names them, a build leaves them out and logs an error each time
+        static readonly System.Type[] Kept = { typeof(BoxCollider), typeof(SphereCollider), typeof(CapsuleCollider), typeof(MeshCollider) };
+
         /// <summary> A primitive with no collider, for markers and the player's body </summary>
         public static GameObject Visual(Transform parent, PrimitiveType type, Color color)
         {
             var visual = GameObject.CreatePrimitive(type);
-            Object.DestroyImmediate(visual.GetComponent<Collider>());
+            foreach (var kind in Kept)
+                if (visual.TryGetComponent(kind, out var collider)) Object.DestroyImmediate(collider);
             visual.transform.SetParent(parent, false);
             visual.GetComponent<MeshRenderer>().sharedMaterial = Material(color);
             return visual;
