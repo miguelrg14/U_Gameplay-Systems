@@ -95,6 +95,18 @@ namespace Gameplay.Menu
                 "An endless loop never freezes the game: the machine runs 20 000 instructions at most per frame and carries on " +
                 "the next one. Moving pauses it until the robot gets there.",
                 "Sebastian Lague, \"Coding Game\"; Robert Nystrom, \"Crafting Interpreters\""),
+
+            new DemoInfo("06", "Rollback Netcode", "Online Play · Prediction", Mechanics,
+                "The same match on two computers joined by a network that delays, shuffles and loses packets: play on with a guess of the other's input and, when it was wrong, go back and play those ticks again.",
+                "RB_RollbackNetcode",
+                new[] { "WASD or arrows: push your disc (takes over from the bot)  ·  Space: dash",
+                        "Right panel: wait, guess or roll back, input delay, latency, jitter and lost packets",
+                        "Play: bots, A, B, or two people on one keyboard  ·  Time: slow motion",
+                        "R: restart" },
+                "The outline is where the other player really is on its own computer. Choose Wait: both games stay equal but crawl, because " +
+                "every tick waits for the network. Guess: they run smoothly and end with different scores. Rollback: smooth and equal; " +
+                "the red bars are the ticks played again, and the red rings the places that were guessed wrong. Slow time down to see it happen.",
+                "Tony Cannon, \"GGPO\" (2006); Glenn Fiedler, \"Deterministic Lockstep\" (Gaffer On Games)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

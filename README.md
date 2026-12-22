@@ -4,7 +4,7 @@
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics and an in-game programming language. All in one project, all started from one menu.
+Reusable gameplay systems written from scratch in Unity (C#, URP): character controller, Bézier paths, vehicle suspension, inverse kinematics, an in-game programming language and rollback netcode. All in one project, all started from one menu.
 
 Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague's Coding Adventures. I write it again from zero with my own architecture, tests and measurements, and add something the original does not have.
 
@@ -17,6 +17,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 03 | Ray-cast springs · damping ratio · friction-circle tyres | Rover |
 | 04 | FABRIK · CCD · two-bone legs · procedural steps | Inverse kinematics |
 | 05 | Tokenizer · parser · bytecode compiler · stack machine | Programming game |
+| 06 | Deterministic fixed-point simulation · input prediction · rollback · lockstep | Rollback netcode |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -33,6 +34,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![Two six-bone arms, FABRIK in blue and CCD in orange, reaching the same target; below, a four-legged walker on rolling ground](docs/media/04_inverse_kinematics.png) | ![The same arms with each joint limited to 40°: CCD reaches this target, FABRIK stops 36 cm short after 20 passes](docs/media/04_inverse_kinematics_limits.png) |
 | **05 · Programming Game** | **05 · Gem field** |
 | ![A robot following the right-hand wall through a maze, driven by the program shown in the editor on the right](docs/media/05_programming_game.png) | ![The robot sweeping a room row by row and taking gems, five of seven taken](docs/media/05_programming_game_gems.png) |
+| **06 · Rollback Netcode** | **06 · Guessing without correcting** |
+| ![The same match on two computers, one above the other, with packets flying between them and red bars where ticks were played again](docs/media/06_rollback.png) | ![The two computers have ended up in different games, with different scores, and the checksums say since which tick](docs/media/06_rollback_desync.png) |
 
 ## Highlights
 
@@ -41,6 +44,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Rover (03).** A rigid body held up by six vertical rays, one per wheel. Each spring pushes k·x + c·ẋ along the chassis up, never pulling; the damping c = 2ζ√(k m) is set from a damping ratio, and ẋ comes from the chassis velocity at the mount, since differencing compressions kicked the body hard on the first frame of contact. Tyres push against sideways slip and with the motor, and the sum is kept inside the friction circle μ·N, so a wheel with no load has no grip. Front and rear wheels steer opposite ways. A drop test records the body height and compares the rebound with e^(−ζπ/√(1−ζ²)): 15 % against 16 % at ζ = 0.5 from 60 cm. Its limit is shown too: a vertical ray cannot see a rock face ahead, so tall rocks stop the chassis; the autopilot backs off when stuck.
 - **Inverse kinematics (04).** Two arms of six bones reach for the same target, one solved with FABRIK (move the tip to the target and pull each joint after it, then pin the base and push back) and one with cyclic coordinate descent (turn each joint, tip first, to point the tip at the target). Both keep bone lengths to 1 mm and both lay the arm straight when the target is out of reach. Measured on 197 random targets: FABRIK lands within 1 mm on all of them in 4.2 passes on average, CCD on 146 in 24.5. With each joint limited to 40° and the bend clamped one joint at a time, both stop short of most targets (51 and 46 of 200 reached), each on different ones: per-joint clamping is not a full constrained solver. Below, a four-legged walker keeps its feet planted until one trails too far behind its rest point, then swings it forward on an arc, diagonal pairs taking turns; the knees come from the law of cosines.
 - **Programming game (05).** A small language of my own: numbers, true/false and text, if / else if / else, while, functions with parameters, return and recursion, and and / or that skip their right side. Source goes through a tokenizer, a recursive-descent parser with one method per precedence level, and a compiler that resolves every name once (a local, a global, a function, or a built-in left to the host) into code for a stack machine. The machine runs in slices of at most 20 000 instructions a frame, so an endless loop never freezes the game, and pauses after each move until the robot gets there. Every mistake names its line, with words for a player rather than a programmer. Each of the three levels ships with a program that solves it: 10, 73 and 65 robot actions.
+- **Rollback netcode (06).** Two copies of a small game for two run on their own clocks and only exchange button presses, through a simulated network that delays, shuffles and loses packets. When the other's press has not arrived, a machine can wait (lockstep), carry on with a guess, or carry on and, once the real press arrives and differs, restore the state of that tick and play everything since again within the same frame. The guess is that the other keeps holding what it held, right about nine times in ten with the bots. At 60 ± 10 ms each way with 5 % of packets lost and 2 ticks of input delay, waiting runs the game at 56 % of its speed and needs 5 to 7 ticks of delay (83 to 117 ms on every press) to run smoothly; rollback keeps full speed with 33 ms, going back 1.6 to 2.7 ticks on average and 5 at most. All of it depends on the simulation giving the same bits on both sides: positions are 48.16 fixed-point integers, square root included, and the state is one plain struct, so saving it is copying it. Every packet repeats all unacknowledged inputs, so a lost one needs no resending, and carries a checksum of a tick that is already settled: turn the corrections off and the machines find out by themselves that they are in different games. The machine that runs ahead slows down until both share the guessing, and corrections are spread over a few frames so discs glide instead of jumping.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Gameplay.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it directly. 3D levels are built from code with `LevelKit` and drawn by one small shader with a world-space metre grid.
 
 ## Tests
@@ -52,6 +56,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Gameplay.Rover.Tests` | At rest the springs sag by m g / (n k) within 3 % and the body sits at the height that predicts; at ζ = 0.2 the rebound over the dip matches e^(−ζπ/√(1−ζ²)) and the extremes are half a damped period apart (5 %); critically damped, the body never sinks past rest; side grip stops a 3 m/s sideslip within a second and without it the slide goes on; full throttle drives straight and full steer turns the right way; brakes hold on 15° and slide on 50° (μ = 1); a wheel in the air pushes nothing |
 | `Gameplay.InverseKinematics.Tests` | FABRIK reaches all of 197 random targets within 1 mm and CCD most, with FABRIK in a third of the passes or fewer, and both keep every bone length and the base; out of reach the chain points straight at the target and FABRIK does it in one pass; with 40° limits no joint bends past its limit; the two-bone solver lands on the target with both lengths exact and the knee on the chosen side, and goes straight when out of reach; over ten seconds the walker always has two feet down, planted feet stay on the ground without sliding, and every foot steps |
 | `Gameplay.ProgrammingGame.Tests` | Arithmetic, comparison and logic follow the usual precedence, the remainder is never negative and + joins text; and / or skip their right side when the left decides; while loops, functions, recursion (fib 15 = 610) and globals assigned from a function work, and every call returns; ten kinds of mistake (unclosed bracket or block, unknown name or function, wrong argument count, division by zero, a number as a condition, endless recursion, a stray character) are reported on the right line; an endless loop runs in slices of exactly the budget and a move pauses the machine; each level's starter program solves it without bumping a wall; the robot stops at walls and only counts real gems |
+| `Gameplay.RollbackNetcode.Tests` | Fixed-point arithmetic is within a bit and square roots are the largest that fit; the same inputs give the same game and one different press another checksum; nothing leaves the arena and a goal counts once; with up to 240 ms of latency, 80 ms of jitter or 40 % of packets lost, both machines settle on exactly the game that perfect knowledge of the inputs plays; rollback keeps 98 % of full speed where waiting falls below 55 %, and enough input delay makes waiting smooth; input delay makes rollbacks shallower; guessing without correcting is caught by the checksums; a machine that starts late ends up in step; with no packets at all it stops at the limit of guesses and goes on when they return; changing the delay in the middle of a match loses nothing; the ping measured is the one set |
 
 ## How to run
 
@@ -78,6 +83,7 @@ Project/                        Unity project
     03_Rover/                   Six-wheeled rover on ray-cast springs over rough ground
     04_InverseKinematics/       FABRIK against CCD, and a four-legged walker placing its feet
     05_ProgrammingGame/         A small language, compiled to bytecode, driving a robot on a grid
+    06_RollbackNetcode/         One match on two simulated machines joined by a bad network
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
@@ -86,6 +92,7 @@ docs/media/                     Screenshots for this README
 
 - Kasper Fauerby, "Improved Collision detection and Response" (2003), for collide-and-slide: demo 01.
 - Wenping Wang, Bert Jüttler, Dayue Zheng and Yang Liu, "Computation of Rotation Minimizing Frames" (ACM TOG, 2008): demo 02.
+- Tony Cannon, [GGPO](https://www.ggpo.net/) (2006), and Glenn Fiedler, "Deterministic Lockstep" (Gaffer On Games, 2014): demo 06.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

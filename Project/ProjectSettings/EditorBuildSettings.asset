@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/05_ProgrammingGame/Scenes/PG_ProgrammingGame.unity
     guid: 514188587460827409aa8ad7424abe3c
+  - enabled: 1
+    path: Assets/06_RollbackNetcode/Scenes/RB_RollbackNetcode.unity
+    guid: b5f4744b0cd592a48b4f056f44a0a9a8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
