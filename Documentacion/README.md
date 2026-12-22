@@ -26,6 +26,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 08 | Motion matching | Clavet (GDC 2016); Bollo (GDC 2018); Holden (2020) | Movimiento generado por código, búsqueda exacta con cajas, inercia y pies sujetos medidos con y sin |
 | 09 | Habilidades y experiencia | Schreiber y Romero, *Game Balance* | Ficha sin nada guardado, bonificaciones según la situación, rutina que enseña cada vez menos, héroe en una línea de texto |
 | 10 | Creador de personajes | Quilez, *Distance functions*; Frisken (1998) | Persona sin modelo: una fórmula de distancia, ropa que sirve a cualquiera, moldear tirando de la piel |
+| 11 | Inventario | Vose (1991); inventarios de rejilla | Cosas con forma, ordenar, planes de fabricación, botín con probabilidades comprobadas |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
@@ -37,3 +38,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [08 · Motion matching](08_MotionMatching.md)
 - [09 · Habilidades y estrellas](09_Skills.md)
 - [10 · Creador de personajes](10_CharacterCreator.md)
+- [11 · Inventario](11_Inventory.md)

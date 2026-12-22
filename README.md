@@ -22,6 +22,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 08 | Motion matching · inertialization · foot locking | Motion matching |
 | 09 | Skills raised by use · perk graphs · situational bonuses · builds as text | Skills and stars |
 | 10 | Signed distance fields · surface nets · automatic skinning · editing by pulling on the surface | Character creator |
+| 11 | Shapes in a grid · packing · loot tables · crafting plans | Inventory |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -48,6 +49,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A constellation of perks for fire magic with six of its stars lit, nine small skies above it and a hero throwing fire at a bandit on the road below](docs/media/09_skills.png) | ![The constellation for stealth of a hero who has lived as a thief](docs/media/09_skills_thief.png) |
 | **10 · Character Creator** | **10 · A line-up** |
 | ![A knight in armour, skirt and cape made from a formula, with the sliders of the body on the right](docs/media/10_character_creator.png) | ![Seven people with different builds, faces, hair, beards and clothes](docs/media/10_character_creator_lineup.png) |
+| **11 · Inventory** | **11 · The first chests** |
+| ![A bag packed with swords, bows, helmets and rings of odd shapes, an open chest beside it, and the things that can be made below](docs/media/11_inventory.png) | ![A bag nearly empty with a bow and a sword in it, and two charts of how long a fabled thing takes to come out](docs/media/11_inventory_start.png) |
 
 ## Highlights
 
@@ -61,6 +64,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Motion matching (08).** No animation states and no transitions: ten times a second, 32,400 frames are searched for the one most like now that is about to go where the player asks. Boxes of frames that cannot win are skipped, which gives the same answer as looking at everything in a quarter of the time. On a jump the difference in pose and speed is kept and a spring fades it, so a hand never goes over 4.5 m/s where without it it reaches 31.6; planted feet are held and slip 0.7 cm/s instead of 25. The motion itself is made by a program that plants each foot, not captured, and is the only part a real recording would replace.
 - **Skills and stars (09).** The whole progress of a role-playing hero. Using a skill raises it, raising skills raises the level, and each level gives a star for one of nine constellations with 50 perks. Doing the same thing over and over teaches less each time, and doing others brings it back. No number on the sheet is stored: each one is added up from its sources, some of which only count while unseen, hurt or against the dead, so a star can be given back without leaving anything behind and the panel can say where every number comes from. A hero fits in one line of text, and reading it refuses any the rules do not allow. On half an hour of road, spending stars takes every calling at least twice as far as not spending them.
 - **Character creator (10).** Nobody here was modelled. A body, its face, hair and clothes are one formula that gives the distance to the skin, with 20 measures and some 60 round pieces that melt into each other. Surface nets turn it into a mesh, skipping whole blocks far from the surface and working out one side only, and each point is tied to the bones it is deepest in. Clothes are the same distance a little further out and cut to size, so all five outfits fit anyone, from the smallest to the largest; ambient shadow is read from the distance too. You can pull on the body itself: the formula is asked how far each measure moves the point that was caught, and those that move it most take most of the pull, so no table says that pulling a nose is about the nose. Two people can have children, and anyone fits in 40 letters.
+- **Inventory (11).** A bag of cells where things have a shape: a bow is hollow and something fits inside. They turn, pile up, split and swap, and every operation happens whole or not at all, so nothing is lost or doubled. Tidying tries several orders of packing, each piece where it touches most, and keeps the one that leaves the biggest rectangle free: 9.6 cells before and 25.5 after, on average over 60 bags. Making something plans every step before it, so a sword with no ingots starts at the ore. Loot comes from nested tables with one throw for any number of options (aliases, after Vose), and the odds of each thing are worked out exactly and checked against 400,000 throws. Luck that remembers gives as many fabled things as plain luck, 2 %, but the longest wait in a million goes from 510 pieces to 187.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Gameplay.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it directly. 3D levels are built from code with `LevelKit` and drawn by one small shader with a world-space metre grid.
 
 ## Tests
@@ -77,6 +81,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Gameplay.MotionMatching.Tests` | Springs take the same path in one step or fifty and turn the short way; planted feet do not move in the recordings; standing, walking, running and both turns are covered; skipping boxes finds exactly what looking at everything does; a frame asked for its own future finds itself; the body stays near where it is asked; fading cuts the worst hand speed to a third; held feet slip under 2 cm/s; it never runs off a take; stepping allocates nothing |
 | `Gameplay.Skills.Tests` | Every star can be reached and asks for a skill, a path and a point; giving stars back leaves the sheet as it was; situational bonuses only count in their situation; routine stops teaching and recovers; a hero survives becoming text and an impossible one is refused; the same seed is the same road; every calling gets at least 1.4 times as far with stars |
 | `Gameplay.Characters.Tests` | A ball is covered by a closed surface of the right volume; skipping blocks loses no point; everyone is as tall as their genes say; cloth comes before skin for every outfit on the smallest, largest and random people; bone weights add up to one and stay on their side; pulling the nose, an ear or the belly brings the skin to the hand; codes come back the same; children take after their parents |
+| `Gameplay.Inventory.Tests` | 30,000 random moves, turns, splits and swaps between two bags lose and double nothing; tidying never leaves a smaller gap and on average more than doubles it; the biggest gap is the one counted by brute force; making spends exactly what the plan says, or nothing if there is no room; 400,000 things come out as often as the tables say; luck that remembers keeps its average and its longest wait |
 
 ## How to run
 
@@ -108,6 +113,7 @@ Project/                        Unity project
     08_MotionMatching/          Generated motion, feature search with boxes, inertialization, foot locking
     09_Skills/                  Skills raised by use, perk graphs, situational sheet, builds as text, the road
     10_CharacterCreator/        Body as a distance field, surface nets, clothes, bones and poses, pulling on the skin
+    11_Inventory/               Bag of shapes, packing, crafting plans, alias tables, luck with memory
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
@@ -117,6 +123,7 @@ docs/media/                     Screenshots for this README
 - Kasper Fauerby, "Improved Collision detection and Response" (2003), for collide-and-slide: demo 01.
 - Wenping Wang, Bert Jüttler, Dayue Zheng and Yang Liu, "Computation of Rotation Minimizing Frames" (ACM TOG, 2008): demo 02.
 - Tony Cannon, [GGPO](https://www.ggpo.net/) (2006), and Glenn Fiedler, "Deterministic Lockstep" (Gaffer On Games, 2014): demo 06.
+- Michael D. Vose, "A Linear Algorithm for Generating Random Numbers with a Given Distribution" (IEEE TSE, 1991): the loot tables of demo 11.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).

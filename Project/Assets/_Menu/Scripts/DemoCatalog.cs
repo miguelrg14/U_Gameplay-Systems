@@ -135,6 +135,13 @@ namespace Gameplay.Menu
                 "Pull on the nose, the jaw or the belly: the label says which measures the pull is changing. No table says so; the formula is asked " +
                 "how much each one moves that point. Make someone huge and change their clothes. Then choose two parents and see their children.",
                 "Inigo Quilez, \"Distance functions\"; Frisken, \"Surface nets\" (1998)"),
+            new DemoInfo("11", "Inventory", "Shapes · Loot · Making", Mechanics,
+                "A bag of cells where things have a shape, turn, pile up and swap; chests with loot from tables whose odds are worked out and checked; and things made from others, with every step before them. Nothing is ever lost or doubled, and what does not fit does not happen.",
+                "IV_Inventory",
+                new[] { "Click or drag: take and leave  ·  R or right click: turn it", "Shift + click: to the other side  ·  Ctrl + click: half the pile  ·  X: sell", "T: tidy  ·  N: another chest  ·  P: it plays by itself", "Click on what can be made to make it" },
+                "Leave it to itself: it takes the dearest first, tidies when something does not fit and sells what pays least for its room. Then ask for a sword with no " +
+                "ingots: it starts at the ore. Below, two kinds of luck give as many fabled things, but with one of them nobody waits for ever.",
+                "Vose, \"A Linear Algorithm for Generating Random Numbers with a Given Distribution\" (1991)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
