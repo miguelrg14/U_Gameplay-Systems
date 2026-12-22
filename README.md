@@ -10,13 +10,13 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 
 ## Demos
 
-| # | Technique | Demo | Status |
-|---|-----------|------|--------|
-| 01 | Capsule sweeps · slope limit · step-up · ground snapping · moving platforms | Character controller | ✅ |
-| 02 | Cubic Bézier · arc length · rotation-minimising frames | Bézier paths | ✅ |
-| 03 | Ray-cast springs · damping ratio · friction-circle tyres | Rover | ✅ |
-| 04 | FABRIK · CCD · two-bone legs · procedural steps | Inverse kinematics | ✅ |
-| 05 | Tokenizer · parser · bytecode compiler · stack machine | Programming game | ✅ |
+| # | Technique | Demo |
+|---|-----------|------|
+| 01 | Capsule sweeps · slope limit · step-up · ground snapping · moving platforms | Character controller |
+| 02 | Cubic Bézier · arc length · rotation-minimising frames | Bézier paths |
+| 03 | Ray-cast springs · damping ratio · friction-circle tyres | Rover |
+| 04 | FABRIK · CCD · two-bone legs · procedural steps | Inverse kinematics |
+| 05 | Tokenizer · parser · bytecode compiler · stack machine | Programming game |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 

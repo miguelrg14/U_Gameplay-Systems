@@ -16,11 +16,11 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 
 | # | Demo | Referencia | Qué aporto yo |
 |---|------|------------|---------------|
-| 01 ✅ | Controlador de personaje | Lague, *First-person-controller* (`R14`), *controller-challenge* (`R08`); Fauerby (2003) | Barridos de cápsula, altura real del escalón medida con un rayo, *snap* al suelo, plataformas que giran; todo con tests |
-| 02 ✅ | Caminos Bézier | Lague, *Path-Creator* (`R27`); Wang et al. (2008) | Longitud de arco por Gauss-Legendre + Newton, marcos de rotación mínima con el giro del lazo repartido, Frenet para comparar |
-| 03 ✅ | Rover | Lague, *Spirit-Rover* (`R38`) | Muelles por rayo con razón de amortiguamiento, círculo de fricción, prueba de caída medida contra la teoría |
-| 04 ✅ | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK contra CCD medidos, límites de articulación, andador de cuatro patas con pasos procedurales |
-| 05 ✅ | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Lenguaje propio: tokenizador, parser, compilador a bytecode y máquina de pila por porciones; errores con línea |
+| 01 | Controlador de personaje | Lague, *First-person-controller* (`R14`), *controller-challenge* (`R08`); Fauerby (2003) | Barridos de cápsula, altura real del escalón medida con un rayo, *snap* al suelo, plataformas que giran; todo con tests |
+| 02 | Caminos Bézier | Lague, *Path-Creator* (`R27`); Wang et al. (2008) | Longitud de arco por Gauss-Legendre + Newton, marcos de rotación mínima con el giro del lazo repartido, Frenet para comparar |
+| 03 | Rover | Lague, *Spirit-Rover* (`R38`) | Muelles por rayo con razón de amortiguamiento, círculo de fricción, prueba de caída medida contra la teoría |
+| 04 | IK | Lague, *Cloth-and-IK-Test* (`R05`); FABRIK | FABRIK contra CCD medidos, límites de articulación, andador de cuatro patas con pasos procedurales |
+| 05 | Juego de programar | Lague, *Coding-Game* (`R07`); *Crafting Interpreters* | Lenguaje propio: tokenizador, parser, compilador a bytecode y máquina de pila por porciones; errores con línea |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
