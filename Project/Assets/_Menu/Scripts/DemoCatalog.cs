@@ -114,6 +114,13 @@ namespace Gameplay.Menu
                 "Rain on a crowd, then use frost or lightning: soaked enemies freeze solid or are stunned. Get hexed and only the dash and the war cry work. " +
                 "Watch the attributes change and come back exactly. Rehearse plays 280 fights unseen to say what each ability is worth.",
                 "Unreal's Gameplay Ability System; Dan Tan's community GAS documentation"),
+            new DemoInfo("08", "Motion Matching", "Animation as a Search", Animation,
+                "No states and no transitions: ten times a second, nine minutes of motion are searched for the moment most like this one that is about to go where the player wants. The body jumps to it, and what was different fades away.",
+                "MM_MotionMatching",
+                new[] { "WASD or arrows: walk (takes over from the computer)  ·  Shift: run", "Drag: orbit  ·  Wheel: zoom", "Panel: how jumps are hidden, how often it searches, and what counts more" },
+                "The orange path is what the player asks for; the blue one, where the moment that was found went next. The map shows which moment that is. " +
+                "Turn off fading and the arms snap at each jump; turn off holding feet and they skate. The motion is made by a program, not recorded: the search does not know the difference.",
+                "Simon Clavet, \"Motion Matching and The Road to Next-Gen Animation\" (GDC 2016); Daniel Holden, \"Learned Motion Matching\" (2020)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
