@@ -128,6 +128,13 @@ namespace Gameplay.Menu
                 "Leave it to a warrior, then to a mage, and see different skies fill. Switch the sheet to Unseen or Hurt: some stars only count then. " +
                 "Below, each number says where it comes from. Forging a hundred times in a row hardly teaches anything: what is new teaches most.",
                 "Ian Schreiber and Brenda Romero, \"Game Balance\"; Unreal's Gameplay Ability System"),
+            new DemoInfo("10", "Character Creator", "A Person from a Formula", Animation,
+                "People with no model behind them: body, face, hair and clothes are one distance formula with 20 measures, turned into a mesh and tied to bones on the spot. Clothes are the body a little further out, so they fit anyone.",
+                "CC_CharacterCreator",
+                new[] { "Click on the body or the face and drag: shape it with your hand", "Right drag: orbit  ·  Wheel: zoom  ·  F: face or whole", "Space: someone else  ·  L: line-up", "Panel: measures, clothes, hair, family and poses" },
+                "Pull on the nose, the jaw or the belly: the label says which measures the pull is changing. No table says so; the formula is asked " +
+                "how much each one moves that point. Make someone huge and change their clothes. Then choose two parents and see their children.",
+                "Inigo Quilez, \"Distance functions\"; Frisken, \"Surface nets\" (1998)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

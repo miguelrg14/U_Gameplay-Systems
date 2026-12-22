@@ -21,6 +21,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 07 | Hierarchical tags · attributes and modifiers · stacking effects · reactions | Abilities and effects |
 | 08 | Motion matching · inertialization · foot locking | Motion matching |
 | 09 | Skills raised by use · perk graphs · situational bonuses · builds as text | Skills and stars |
+| 10 | Signed distance fields · surface nets · automatic skinning · editing by pulling on the surface | Character creator |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -45,6 +46,8 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A figure walking over its own footprints, with the path it is asked for and a map of every recorded frame in the panel](docs/media/08_motion_matching.png) | ![The figure from behind, turning: the path asked for in orange and the one that was found in blue](docs/media/08_motion_matching_turn.png) |
 | **09 · Skills and Stars** | **09 · A thief's sky** |
 | ![A constellation of perks for fire magic with six of its stars lit, nine small skies above it and a hero throwing fire at a bandit on the road below](docs/media/09_skills.png) | ![The constellation for stealth of a hero who has lived as a thief](docs/media/09_skills_thief.png) |
+| **10 · Character Creator** | **10 · A line-up** |
+| ![A knight in armour, skirt and cape made from a formula, with the sliders of the body on the right](docs/media/10_character_creator.png) | ![Seven people with different builds, faces, hair, beards and clothes](docs/media/10_character_creator_lineup.png) |
 
 ## Highlights
 
@@ -57,6 +60,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Abilities and effects (07).** The system under spells and status effects. Abilities, effects and reactions are plain data that never mention each other: rules ask for tags, which have families, so whatever blocks `State.Helpless` also covers stunned and frozen. Attributes are always worked out from their base and what is on now, so an effect that ends leaves nothing behind. Water puts out fire, frost freezes the wet and lightning stuns them. An ability that cannot be used says why and takes nothing. A button plays 280 whole fights unseen, with everything and then without each ability, to say what each is worth to the bot.
 - **Motion matching (08).** No animation states and no transitions: ten times a second, 32,400 frames are searched for the one most like now that is about to go where the player asks. Boxes of frames that cannot win are skipped, which gives the same answer as looking at everything in a quarter of the time. On a jump the difference in pose and speed is kept and a spring fades it, so a hand never goes over 4.5 m/s where without it it reaches 31.6; planted feet are held and slip 0.7 cm/s instead of 25. The motion itself is made by a program that plants each foot, not captured, and is the only part a real recording would replace.
 - **Skills and stars (09).** The whole progress of a role-playing hero. Using a skill raises it, raising skills raises the level, and each level gives a star for one of nine constellations with 50 perks. Doing the same thing over and over teaches less each time, and doing others brings it back. No number on the sheet is stored: each one is added up from its sources, some of which only count while unseen, hurt or against the dead, so a star can be given back without leaving anything behind and the panel can say where every number comes from. A hero fits in one line of text, and reading it refuses any the rules do not allow. On half an hour of road, spending stars takes every calling at least twice as far as not spending them.
+- **Character creator (10).** Nobody here was modelled. A body, its face, hair and clothes are one formula that gives the distance to the skin, with 20 measures and some 60 round pieces that melt into each other. Surface nets turn it into a mesh, skipping whole blocks far from the surface and working out one side only, and each point is tied to the bones it is deepest in. Clothes are the same distance a little further out and cut to size, so all five outfits fit anyone, from the smallest to the largest; ambient shadow is read from the distance too. You can pull on the body itself: the formula is asked how far each measure moves the point that was caught, and those that move it most take most of the pull, so no table says that pulling a nose is about the nose. Two people can have children, and anyone fits in 40 letters.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Gameplay.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it directly. 3D levels are built from code with `LevelKit` and drawn by one small shader with a world-space metre grid.
 
 ## Tests
@@ -72,6 +76,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Gameplay.Abilities.Tests` | Tags belong to their families and are counted, not flagged; modifiers give the same result in any order; when effects end, attributes are back to the last bit; burning stacks to five and hurts tick by tick; water puts fire out and keeps it out; frost slows the dry and freezes the wet; lightning jumps five times and doubles on the wet; armour of 100 halves damage; a refused ability takes nothing; a stun cuts a cast; nothing touches a dash; the same seed is the same fight |
 | `Gameplay.MotionMatching.Tests` | Springs take the same path in one step or fifty and turn the short way; planted feet do not move in the recordings; standing, walking, running and both turns are covered; skipping boxes finds exactly what looking at everything does; a frame asked for its own future finds itself; the body stays near where it is asked; fading cuts the worst hand speed to a third; held feet slip under 2 cm/s; it never runs off a take; stepping allocates nothing |
 | `Gameplay.Skills.Tests` | Every star can be reached and asks for a skill, a path and a point; giving stars back leaves the sheet as it was; situational bonuses only count in their situation; routine stops teaching and recovers; a hero survives becoming text and an impossible one is refused; the same seed is the same road; every calling gets at least 1.4 times as far with stars |
+| `Gameplay.Characters.Tests` | A ball is covered by a closed surface of the right volume; skipping blocks loses no point; everyone is as tall as their genes say; cloth comes before skin for every outfit on the smallest, largest and random people; bone weights add up to one and stay on their side; pulling the nose, an ear or the belly brings the skin to the hand; codes come back the same; children take after their parents |
 
 ## How to run
 
@@ -102,6 +107,7 @@ Project/                        Unity project
     07_Abilities/               Tags, attributes, effects, reactions and abilities as data, in an arena
     08_MotionMatching/          Generated motion, feature search with boxes, inertialization, foot locking
     09_Skills/                  Skills raised by use, perk graphs, situational sheet, builds as text, the road
+    10_CharacterCreator/        Body as a distance field, surface nets, clothes, bones and poses, pulling on the skin
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```

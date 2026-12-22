@@ -1,0 +1,25 @@
+{
+    "name": "Gameplay.Characters.Tests",
+    "rootNamespace": "Gameplay.Characters.Tests",
+    "references": [
+        "Gameplay.Shared",
+        "Gameplay.Characters",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
