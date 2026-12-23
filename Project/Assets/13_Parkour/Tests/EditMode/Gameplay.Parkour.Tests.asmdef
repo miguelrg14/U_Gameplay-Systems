@@ -1,0 +1,25 @@
+{
+    "name": "Gameplay.Parkour.Tests",
+    "rootNamespace": "Gameplay.Parkour.Tests",
+    "references": [
+        "Gameplay.Shared",
+        "Gameplay.Parkour", "Gameplay.Characters",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -5,8 +5,8 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 ## Método de trabajo
 
 1. Ver el vídeo o leer el artículo de referencia.
-2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están migrados en
-   `Sebastian-Lague_Studies/My project/Assets/SebastianLague/Rxx_*`).
+2. Leer el código original **solo como referencia** (los repos de Sebastian Lague están en
+   <https://github.com/SebLague>).
 3. Cerrar el original y escribir la demo desde cero en este repo: núcleo en C# puro (`Scripts/Core`), un
    MonoBehaviour con `[DemoScene("Nombre")]` y tests EditMode que **midan** algo.
 4. Añadir algo que el original no tenga y contarlo en el README.
@@ -28,6 +28,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 10 | Creador de personajes | Quilez, *Distance functions*; Frisken (1998) | Persona sin modelo: una fórmula de distancia, ropa que sirve a cualquiera, moldear tirando de la piel |
 | 11 | Inventario | Vose (1991); inventarios de rejilla | Cosas con forma, ordenar, planes de fabricación, botín con probabilidades comprobadas |
 | 12 | Portales | Vídeo de Sebastian Lague, solo la idea | Escrito desde cero: recursión con stencil, puertas de distinto tamaño, gravedad propia de cada cuerpo, luz calculada al empezar |
+| 13 | Parkour | Jakobsen, *Advanced Character Physics* (2001), para los hilos | Agarres hallados en la geometría, grafo de movimientos, saltos resueltos, cuerda, cámara propia y piloto automático |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
@@ -41,3 +42,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [10 · Creador de personajes](10_CharacterCreator.md)
 - [11 · Inventario](11_Inventory.md)
 - [12 · Portales](12_Portals.md)
+- [13 · Parkour](13_Parkour.md)

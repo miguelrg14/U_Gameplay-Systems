@@ -1,0 +1,12 @@
+{
+    "name": "Gameplay.Parkour.Editor",
+    "rootNamespace": "Gameplay.Parkour",
+    "references": [
+        "Gameplay.Parkour",
+        "Gameplay.Characters"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": false
+}

@@ -1,0 +1,18 @@
+{
+    "name": "Gameplay.Parkour",
+    "rootNamespace": "Gameplay.Parkour",
+    "references": [
+        "Gameplay.Shared",
+        "Gameplay.Characters",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -47,7 +47,7 @@ namespace Gameplay.Portals
         void Hands()
         {
             if (mouse && Cursor.lockState != CursorLockMode.Locked) Mouse(false); bool click = LabInput.LeftDown && !LabInput.MouseOverPanel && LabInput.MousePosition.x > PanelGUI.LeftInset;
-            if (!mouse) { if (click) Mouse(true); } else { var d = LabInput.MouseDelta * 0.11f; yaw += d.x; pitch = Mathf.Clamp(pitch - d.y, -89f, 89f); if (LabInput.LeftDown) Put(0); if (LabInput.RightDown) Put(1); }
+            if (!mouse) { if (click) Mouse(true); } else { var d = LabInput.Look * 0.11f; yaw += d.x; pitch = Mathf.Clamp(pitch - d.y, -89f, 89f); if (LabInput.LeftDown) Put(0); if (LabInput.RightDown) Put(1); }
             if (LabInput.KeyDown(Key.Space)) jump = true; if (LabInput.KeyDown(Key.F)) Throw(); if (LabInput.KeyDown(Key.R)) Begin(); if (LabInput.KeyDown(Key.Q)) house.TakeBack(); if (LabInput.KeyDown(Key.T)) eyes.Tinted = !eyes.Tinted; for (int i = 0; i < 5; i++) if (LabInput.KeyDown(Key.Digit1 + i)) Visit(i);
         }
 

@@ -151,6 +151,14 @@ namespace Gameplay.Menu
                 "In the corridor, walk forwards: each lap leaves you half as tall, and you can see yourself ahead. In the cube, take the blue door and look at the furniture. " +
                 "In the workshop, put a door on the floor under the plank and the other one high up, and jump.",
                 "Valve's talks on the portals of Portal (2007) and the stencil method used for flat mirrors; Sebastian Lague, \"Coding Adventure: Portals\" (2019), for the idea"),
+            new DemoInfo("13", "Parkour", "The Last Bell · Ledges from Geometry", Movement,
+                "Climb a ruined monastery to ring its bell. No ledge is marked by hand: holds are found in the stone.",
+                "PK_Parkour",
+                new[] { "WASD: run  ·  Mouse: look (click)  ·  Space: leap",
+                        "C: slide or let go  ·  P: autopilot",
+                        "R: checkpoint  ·  G: ledges  ·  L, N: lab" },
+                "Press G: every hold was found in plain boxes.",
+                "Jakobsen, \"Advanced Character Physics\" (2001), for the threads"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)

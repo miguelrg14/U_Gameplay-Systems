@@ -24,6 +24,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 10 | Signed distance fields · surface nets · automatic skinning · editing by pulling on the surface | Character creator |
 | 11 | Shapes in a grid · packing · loot tables · crafting plans | Inventory |
 | 12 | Doors to other places · doors that change size or gravity · stencil recursion | Portals |
+| 13 | Ledges found in the geometry · move graph · solved jumps · rope · follow camera · autopilot | Parkour |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -56,6 +57,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A wooden cupboard in the middle of a room, with a long nave of columns inside its front door and a green corridor in the one on its side](docs/media/12_portals.png) | ![A corridor whose end is its own beginning: somebody of wood seen from behind, over and over, through one arch after another](docs/media/12_portals_corridor.png) |
 | **12 · Portals: doors that turn what is down** | **12 · Portals: put by hand** |
 | ![A cubic room with a table on the wall and doors standing on the walls and the ceiling](docs/media/12_portals_cube.png) | ![Two bright boards, one on the floor with a green door and one high on the wall with a pink one](docs/media/12_portals_workshop.png) |
+| **13 · Parkour** | **13 · Parkour: hanging** |
+| ![A courier hanging from a rope over a shining sea, with rock stacks and a far ruin](docs/media/13_parkour.png) | ![The courier hanging from a stone ledge on a tall wall, a white ring on the ledge above where the next leap goes](docs/media/13_parkour_climb.png) |
+| **13 · Parkour: the last bell** | |
+| ![The courier under the bell tower, the bell swinging and the time and falls on screen](docs/media/13_parkour_bell.png) | |
 
 ## Highlights
 
@@ -71,6 +76,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Character creator (10).** Nobody here was modelled. A body, its face, hair and clothes are one formula that gives the distance to the skin, with 20 measures and some 60 round pieces that melt into each other. Surface nets turn it into a mesh, skipping whole blocks far from the surface and working out one side only, and each point is tied to the bones it is deepest in. Clothes are the same distance a little further out and cut to size, so all five outfits fit anyone, from the smallest to the largest; ambient shadow is read from the distance too. You can pull on the body itself: the formula is asked how far each measure moves the point that was caught, and those that move it most take most of the pull, so no table says that pulling a nose is about the nose. Two people can have children, and anyone fits in 40 letters.
 - **Inventory (11).** A bag of cells where things have a shape: a bow is hollow and something fits inside. They turn, pile up, split and swap, and every operation happens whole or not at all, so nothing is lost or doubled. Tidying tries several orders of packing, each piece where it touches most, and keeps the one that leaves the biggest rectangle free: 9.6 cells before and 25.5 after, on average over 60 bags. Making something plans every step before it, so a sword with no ingots starts at the ore. Loot comes from nested tables with one throw for any number of options (aliases, after Vose), and the odds of each thing are worked out exactly and checked against 400,000 throws. Luck that remembers gives as many fabled things as plain luck, 2 %, but the longest wait in a million goes from 510 pieces to 187.
 - **Portals (12).** A cupboard of two metres holds a nave of twenty-four, a corridor whose end is its beginning, a cube where each door changes what is down, and a workshop where doors are put by hand. A door can be half the size of its pair, and then whoever goes through is half as tall, falls half as fast and takes half the steps. Everything is drawn in one picture: the stencil counts the doors crossed at each pixel, so a view through eight doors stays as sharp as the first one and needs no extra textures. The walls really have holes, things halfway through are cut in two and drawn on both sides, and the light of the rooms is worked out when the demo starts.
+- **Parkour (13).** A courier climbs a ruined monastery above the sea. The level is plain boxes and no ledge is marked by hand: holds are found along their edges, joined in a graph of moves, and every jump is solved as a parabola that touches no stone. The same graph drives the autopilot and the small ring that shows where Space will take you. Body, poses, scarf, camera, stone, sea and sounds are all made by code.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Gameplay.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it directly. 3D levels are built from code with `LevelKit` and drawn by one small shader with a world-space metre grid.
 
 ## Tests
@@ -89,6 +95,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Gameplay.Characters.Tests` | A ball is covered by a closed surface of the right volume; skipping blocks loses no point; everyone is as tall as their genes say; cloth comes before skin for every outfit on the smallest, largest and random people; bone weights add up to one and stay on their side; pulling the nose, an ear or the belly brings the skin to the hand; codes come back the same; children take after their parents |
 | `Gameplay.Inventory.Tests` | 30,000 random moves, turns, splits and swaps between two bags lose and double nothing; tidying never leaves a smaller gap and on average more than doubles it; the biggest gap is the one counted by brute force; making spends exactly what the plan says, or nothing if there is no room; 400,000 things come out as often as the tables say; luck that remembers keeps its average and its longest wait |
 | `Gameplay.Portals.Tests` | Through a door and back is the same place, whatever their sizes; the 16 fixed doors can be walked through and there is floor on the other side; each lap of the corridor halves who walks it, down to a limit; turning doors change what is down, and balls fall that way; what falls into a door in the floor flies out of the wall at the same speed; the high block is reached from the plank and not by walking, jumping or with a lower door; doors put by hand always fit in their board; 60 people and balls moving at random never get out of the house |
+| `Gameplay.Parkour.Tests` | Every hold found is a real one and at least 98 % of those a brute search finds; jumps land where they aim and no flight of the level goes through stone; the bell can be reached from every checkpoint and the autopilot rings it without falling; the rope keeps its energy and length; early and late presses are forgiven; hands and feet stay on the stone; the dressing leaves the holds where they were; the camera never loses the courier; the scarf stays behind and below the head |
 
 ## How to run
 
@@ -122,6 +129,7 @@ Project/                        Unity project
     10_CharacterCreator/        Body as a distance field, surface nets, clothes, bones and poses, pulling on the skin
     11_Inventory/               Bag of shapes, packing, crafting plans, alias tables, luck with memory
     12_Portals/                 Doors between rooms, a body with its own size and gravity, stencil recursion, baked light
+    13_Parkour/                 Ledges found in boxes, a graph of moves, a climbing body, rope, camera and a ruined monastery
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
@@ -133,6 +141,7 @@ docs/media/                     Screenshots for this README
 - Tony Cannon, [GGPO](https://www.ggpo.net/) (2006), and Glenn Fiedler, "Deterministic Lockstep" (Gaffer On Games, 2014): demo 06.
 - Michael D. Vose, "A Linear Algorithm for Generating Random Numbers with a Given Distribution" (IEEE TSE, 1991): the loot tables of demo 11.
 - Sebastian Lague, "Coding Adventure: Portals" (2019): the idea of demo 12. The drawing, the physics and the rooms are written from scratch.
+- Thomas Jakobsen, "Advanced Character Physics" (GDC, 2001), for the threads of demo 13.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 
 All code and assets: Miguel Rodríguez Gallego, [MIT License](LICENSE).
