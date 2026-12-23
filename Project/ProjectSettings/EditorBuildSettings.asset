@@ -41,5 +41,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/11_Inventory/Scenes/IV_Inventory.unity
     guid: b7f17ec5be9099640849937d3f2a7f37
+  - enabled: 1
+    path: Assets/12_Portals/Scenes/PO_Portals.unity
+    guid: 567801da28786984c813fdd29c628bfb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

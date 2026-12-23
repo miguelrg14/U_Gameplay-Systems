@@ -142,6 +142,15 @@ namespace Gameplay.Menu
                 "Leave it to itself: it takes the dearest first, tidies when something does not fit and sells what pays least for its room. Then ask for a sword with no " +
                 "ingots: it starts at the ore. Below, two kinds of luck give as many fabled things, but with one of them nobody waits for ever.",
                 "Vose, \"A Linear Algorithm for Generating Random Numbers with a Given Distribution\" (1991)"),
+            new DemoInfo("12", "Portals", "Doors to Another Place · Stencil Recursion", Movement,
+                "A cupboard of two metres with a nave, an endless corridor, a cube and a workshop inside. Doors keep the speed of whatever goes through, and some change its size or which way is down. What is seen through them is drawn in one picture, doors inside doors.",
+                "PO_Portals",
+                new[] { "WASD: walk  ·  Mouse: look (click first)  ·  Space: jump  ·  Shift: run  ·  F: throw a ball",
+                        "Left and right click: put the two doors on a bright board  ·  Q: take them away",
+                        "1 to 5: go to each room  ·  T: a colour for each level  ·  R: back to the start" },
+                "In the corridor, walk forwards: each lap leaves you half as tall, and you can see yourself ahead. In the cube, take the blue door and look at the furniture. " +
+                "In the workshop, put a door on the floor under the plank and the other one high up, and jump.",
+                "Valve's talks on the portals of Portal (2007) and the stencil method used for flat mirrors; Sebastian Lague, \"Coding Adventure: Portals\" (2019), for the idea"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
