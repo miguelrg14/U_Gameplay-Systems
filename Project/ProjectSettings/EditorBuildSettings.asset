@@ -47,5 +47,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/13_Parkour/Scenes/PK_Parkour.unity
     guid: b7131ddb2c9d02c48b0773c3d99ffca4
+  - enabled: 1
+    path: Assets/14_Cameras/Scenes/CM_Cameras.unity
+    guid: f8074b7c2bc0e2a4ab8f9089253b85e0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

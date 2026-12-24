@@ -29,6 +29,7 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 | 11 | Inventario | Vose (1991); inventarios de rejilla | Cosas con forma, ordenar, planes de fabricación, botín con probabilidades comprobadas |
 | 12 | Portales | Vídeo de Sebastian Lague, solo la idea | Escrito desde cero: recursión con stencil, puertas de distinto tamaño, gravedad propia de cada cuerpo, luz calculada al empezar |
 | 13 | Parkour | Jakobsen, *Advanced Character Physics* (2001), para los hilos | Agarres hallados en la geometría, grafo de movimientos, saltos resueltos, cuerda, cámara propia y piloto automático |
+| 14 | Cámaras | Haigh-Hutchinson, *Real-Time Cameras* (2009); Mascelli, *The Five C's of Cinematography* | Sistema propio completo: director, fundidos que no pierden al personaje, sondas, cine automático puntuado, todo medido |
 
 - [01 · Controlador de personaje](01_CharacterController.md)
 - [02 · Caminos Bézier](02_BezierPaths.md)
@@ -43,3 +44,4 @@ Apuntes de estudio de cada demo: qué técnica es, de dónde sale, qué he hecho
 - [11 · Inventario](11_Inventory.md)
 - [12 · Portales](12_Portals.md)
 - [13 · Parkour](13_Parkour.md)
+- [14 · Cámaras](14_Cameras.md)

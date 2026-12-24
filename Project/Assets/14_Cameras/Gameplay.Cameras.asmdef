@@ -1,0 +1,10 @@
+{
+    "name": "Gameplay.Cameras",
+    "rootNamespace": "Gameplay.Cameras",
+    "references": [
+        "Gameplay.Shared",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "autoReferenced": true
+}

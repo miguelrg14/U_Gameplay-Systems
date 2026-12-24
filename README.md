@@ -25,6 +25,7 @@ Each demo starts from an idea I studied elsewhere, often one of Sebastian Lague'
 | 11 | Shapes in a grid · packing · loot tables · crafting plans | Inventory |
 | 12 | Doors to other places · doors that change size or gravity · stencil recursion | Portals |
 | 13 | Ledges found in the geometry · move graph · solved jumps · rope · follow camera · autopilot | Parkour |
+| 14 | Virtual cameras · director and fair blends · collision with whiskers · group framing · automatic cinematography | Cameras |
 
 Every demo has a help panel (**H**), a settings panel on the right, and **Esc** to return to the menu.
 
@@ -61,6 +62,10 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | ![A courier hanging from a rope over a shining sea, with rock stacks and a far ruin](docs/media/13_parkour.png) | ![The courier hanging from a stone ledge on a tall wall, a white ring on the ledge above where the next leap goes](docs/media/13_parkour_climb.png) |
 | **13 · Parkour: the last bell** | |
 | ![The courier under the bell tower, the bell swinging and the time and falls on screen](docs/media/13_parkour_bell.png) | |
+| **14 · Cameras: following** | **14 · Cameras: framing a group** |
+| ![A courier robot in a lantern-lit market with the dead and soft zones drawn over the picture and a map of every virtual camera](docs/media/14_cameras.png) | ![Three robots framed together at a food stall](docs/media/14_cameras_group.png) |
+| **14 · Cameras: it films by itself** | **14 · Cameras: locked on a rival** |
+| ![A letterboxed two-shot with thirds lines, the line being said and a table of the scores of the best shots](docs/media/14_cameras_cinema.png) | ![The courier and a horned masked robot facing each other, both in the picture](docs/media/14_cameras_lock.png) |
 
 ## Highlights
 
@@ -77,6 +82,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 - **Inventory (11).** A bag of cells where things have a shape: a bow is hollow and something fits inside. They turn, pile up, split and swap, and every operation happens whole or not at all, so nothing is lost or doubled. Tidying tries several orders of packing, each piece where it touches most, and keeps the one that leaves the biggest rectangle free: 9.6 cells before and 25.5 after, on average over 60 bags. Making something plans every step before it, so a sword with no ingots starts at the ore. Loot comes from nested tables with one throw for any number of options (aliases, after Vose), and the odds of each thing are worked out exactly and checked against 400,000 throws. Luck that remembers gives as many fabled things as plain luck, 2 %, but the longest wait in a million goes from 510 pieces to 187.
 - **Portals (12).** A cupboard of two metres holds a nave of twenty-four, a corridor whose end is its beginning, a cube where each door changes what is down, and a workshop where doors are put by hand. A door can be half the size of its pair, and then whoever goes through is half as tall, falls half as fast and takes half the steps. Everything is drawn in one picture: the stencil counts the doors crossed at each pixel, so a view through eight doors stays as sharp as the first one and needs no extra textures. The walls really have holes, things halfway through are cut in two and drawn on both sides, and the light of the rooms is worked out when the demo starts.
 - **Parkour (13).** A courier climbs a ruined monastery above the sea. The level is plain boxes and no ledge is marked by hand: holds are found along their edges, joined in a graph of moves, and every jump is solved as a parabola that touches no stone. The same graph drives the autopilot and the small ring that shows where Space will take you. Body, poses, scarf, camera, stone, sea and sounds are all made by code.
+- **Cameras (14).** A whole camera system: nine kinds of virtual camera (over the shoulder, follow with dead and soft zones, group, lock on, crane, fixed, first person, top, side) that all work all the time, and a director that picks by place and priority. Blends go round the courier and move him across the picture in a straight line, so in 500 random pairs he never leaves it (a plain mix keeps him in 304), and where the way is blocked it cuts. Damping is solved exactly for a moving target, so 30, 60 and 144 steps a second take the same path to within 1 mm (11 cm for the third person, whose whiskers act step by step). A little scene films itself, scoring 56 shots for every line and crossing the line between the speakers only by moving. Over a loop of the autopilot the courier is framed and seen all the time, against 53 % for a fixed offset, and the camera is never inside a wall.
 - **Modular project.** Each demo is its own assembly (`.asmdef`) and namespace, depends only on `Gameplay.Shared`, and keeps its logic under `Scripts/Core` so the EditMode tests run it directly. 3D levels are built from code with `LevelKit` and drawn by one small shader with a world-space metre grid.
 
 ## Tests
@@ -96,6 +102,7 @@ Every demo has a help panel (**H**), a settings panel on the right, and **Esc** 
 | `Gameplay.Inventory.Tests` | 30,000 random moves, turns, splits and swaps between two bags lose and double nothing; tidying never leaves a smaller gap and on average more than doubles it; the biggest gap is the one counted by brute force; making spends exactly what the plan says, or nothing if there is no room; 400,000 things come out as often as the tables say; luck that remembers keeps its average and its longest wait |
 | `Gameplay.Portals.Tests` | Through a door and back is the same place, whatever their sizes; the 16 fixed doors can be walked through and there is floor on the other side; each lap of the corridor halves who walks it, down to a limit; turning doors change what is down, and balls fall that way; what falls into a door in the floor flies out of the wall at the same speed; the high block is reached from the plank and not by walking, jumping or with a lower door; doors put by hand always fit in their board; 60 people and balls moving at random never get out of the house |
 | `Gameplay.Parkour.Tests` | Every hold found is a real one and at least 98 % of those a brute search finds; jumps land where they aim and no flight of the level goes through stone; the bell can be reached from every checkpoint and the autopilot rings it without falling; the rope keeps its energy and length; early and late presses are forgiven; hands and feet stay on the stone; the dressing leaves the holds where they were; the camera never loses the courier; the scarf stays behind and below the head |
+| `Gameplay.Cameras.Tests` | 30, 60 and 144 steps a second give the same path; over the autopilot loop every camera is used, the courier is framed and seen over 97 % of the time (under 85 % for the simple camera), no frame is inside a wall and position and turning only jump at cuts; thin posts do not pull the camera in, walls do at once and it goes back out slowly; random groups always fit; blends start and end exactly, stay level and keep the courier; the film only crosses the line while moving; shake ends at exactly nothing; a step makes no garbage |
 
 ## How to run
 
@@ -130,6 +137,7 @@ Project/                        Unity project
     11_Inventory/               Bag of shapes, packing, crafting plans, alias tables, luck with memory
     12_Portals/                 Doors between rooms, a body with its own size and gravity, stencil recursion, baked light
     13_Parkour/                 Ledges found in boxes, a graph of moves, a climbing body, rope, camera and a ruined monastery
+    14_Cameras/                 Virtual cameras, director and blends, automatic cinematography and a night market
 Documentacion/                  Study notes for each demo (Spanish)
 docs/media/                     Screenshots for this README
 ```
@@ -141,6 +149,7 @@ docs/media/                     Screenshots for this README
 - Tony Cannon, [GGPO](https://www.ggpo.net/) (2006), and Glenn Fiedler, "Deterministic Lockstep" (Gaffer On Games, 2014): demo 06.
 - Michael D. Vose, "A Linear Algorithm for Generating Random Numbers with a Given Distribution" (IEEE TSE, 1991): the loot tables of demo 11.
 - Sebastian Lague, "Coding Adventure: Portals" (2019): the idea of demo 12. The drawing, the physics and the rooms are written from scratch.
+- Mark Haigh-Hutchinson, *Real-Time Cameras* (2009), and Joseph V. Mascelli, *The Five C's of Cinematography* (1965): the vocabulary of demo 14.
 - Thomas Jakobsen, "Advanced Character Physics" (GDC, 2001), for the threads of demo 13.
 - Sebastian Lague, [Coding Adventures](https://www.youtube.com/@SebastianLague) and [his repositories](https://github.com/SebLague): the starting ideas of several demos. No code from them is used.
 

@@ -1,0 +1,21 @@
+{
+    "name": "Gameplay.Cameras.Tests",
+    "rootNamespace": "Gameplay.Cameras.Tests",
+    "references": [
+        "Gameplay.Shared",
+        "Gameplay.Cameras",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

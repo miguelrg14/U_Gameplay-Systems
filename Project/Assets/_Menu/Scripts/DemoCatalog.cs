@@ -159,6 +159,15 @@ namespace Gameplay.Menu
                         "R: checkpoint  ·  G: ledges  ·  L, N: lab" },
                 "Press G: every hold was found in plain boxes.",
                 "Jakobsen, \"Advanced Character Physics\" (2001), for the threads"),
+            new DemoInfo("14", "Cameras", "A Virtual Camera System", Movement,
+                "A night market watched by a whole camera system: virtual cameras propose, a director picks and blends, walls are kept out of the way and a little scene is filmed by itself.",
+                "CM_Cameras",
+                new[] { "WASD: walk  ·  Mouse: look (click)",
+                        "1-9: a camera  ·  0: director  ·  C: cinema",
+                        "B: debug  ·  V: simple  ·  P: autopilot",
+                        "K: shake  ·  Z: dolly zoom  ·  R: restart" },
+                "Watch the map: every camera is always working.",
+                "Haigh-Hutchinson, \"Real-Time Cameras\" (2009)"),
         };
 
         public static bool TryGet(string scene, out DemoInfo demo)
